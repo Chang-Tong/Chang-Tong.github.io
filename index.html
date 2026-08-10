@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>章栋 — 用工程连接人与问题</title>
+  <style>
+    /* ===== Kimi Design Tokens (Light Mode) ===== */
+    :root {
+      /* Background */
+      --bg-primary: #ffffff;
+      --bg-secondary: #f5f5f5;
+      --bg-ground: #f9fbfc;
+      
+      /* Labels */
+      --label-primary: rgba(0, 0, 0, 0.9);
+      --label-secondary: rgba(0, 0, 0, 0.6);
+      --label-tertiary: rgba(0, 0, 0, 0.45);
+      --label-quaternary: rgba(0, 0, 0, 0.3);
+      
+      /* Status */
+      --kimi-blue: #1783ff;
+      --kimi-blue-hover: rgba(22, 127, 247, 1);
+      --positive-green: #16c456;
+      --orange: #ff9500;
+      
+      /* Fills */
+      --fill-f1: rgba(0, 0, 0, 0.03);
+      --fill-f2: rgba(0, 0, 0, 0.05);
+      --fill-f3: rgba(0, 0, 0, 0.15);
+      
+      /* Separator */
+      --separator: rgba(0, 0, 0, 0.13);
+      
+      /* Radius */
+      --radius-lg: 12px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
+      --radius-xs: 4px;
+      
+      /* Typography */
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      
+      /* Spacing */
+      --space-page: 32px;
+      --space-section: 24px;
+      --space-card: 16px;
+      --space-inner: 12px;
+      --space-control: 8px;
+      --space-micro: 4px;
+      
+      /* Layout */
+      --content-max: 768px;
+      --content-frame: 800px;
+    }
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    html { scroll-behavior: smooth; }
+    
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-primary);
+      color: var(--label-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    /* ===== Typography ===== */
+    .t1 { font-size: 18px; line-height: 26px; font-weight: 400; }
+    .t2 { font-size: 16px; line-height: 24px; font-weight: 400; }
+    .t2-em { font-size: 16px; line-height: 24px; font-weight: 500; }
+    .b1 { font-size: 15px; line-height: 22px; font-weight: 400; }
+    .b1-em { font-size: 15px; line-height: 22px; font-weight: 500; }
+    .b2 { font-size: 14px; line-height: 20px; font-weight: 400; }
+    .b2-em { font-size: 14px; line-height: 20px; font-weight: 500; }
+    .c1 { font-size: 12px; line-height: 18px; font-weight: 400; }
+    .c1-em { font-size: 12px; line-height: 18px; font-weight: 500; }
+    
+    .text-primary { color: var(--label-primary); }
+    .text-secondary { color: var(--label-secondary); }
+    .text-tertiary { color: var(--label-tertiary); }
+    .text-quaternary { color: var(--label-quaternary); }
+    .text-blue { color: var(--kimi-blue); }
+    .text-green { color: var(--positive-green); }
+    .text-orange { color: var(--orange); }
+    
+    /* ===== Layout ===== */
+    .container {
+      max-width: var(--content-max);
+      margin: 0 auto;
+      padding: 0 var(--space-page);
+    }
+    
+    section {
+      padding: var(--space-page) 0;
+    }
+    
+    /* ===== Navigation ===== */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: var(--bg-primary);
+      border-bottom: 0.5px solid var(--separator);
+      z-index: 500;
+    }
+    
+    nav .nav-inner {
+      max-width: var(--content-max);
+      margin: 0 auto;
+      padding: 12px var(--space-page);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    nav .logo {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--label-primary);
+    }
+    
+    nav .nav-links {
+      display: flex;
+      gap: var(--space-section);
+    }
+    
+    nav .nav-links a {
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--label-secondary);
+      text-decoration: none;
+      transition: color 150ms ease;
+    }
+    
+    nav .nav-links a:hover {
+      color: var(--label-primary);
+    }
+    
+    nav .nav-cta {
+      font-size: 14px;
+      color: var(--kimi-blue);
+      text-decoration: none;
+      transition: color 150ms ease;
+    }
+    
+    nav .nav-cta:hover {
+      color: var(--kimi-blue-hover);
+    }
+    
+    @media (max-width: 640px) {
+      nav .nav-links { display: none; }
+    }
+    
+    /* ===== Hero ===== */
+    .hero {
+      padding-top: calc(64px + var(--space-page));
+      padding-bottom: calc(var(--space-page) * 2);
+    }
+    
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-micro);
+      background: var(--fill-f1);
+      padding: 4px 10px;
+      border-radius: var(--radius-xs);
+      font-size: 12px;
+      color: var(--label-tertiary);
+      margin-bottom: var(--space-section);
+    }
+    
+    .hero-badge .dot {
+      width: 6px;
+      height: 6px;
+      background: var(--positive-green);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    
+    .hero h1 {
+      font-size: 36px;
+      line-height: 48px;
+      font-weight: 600;
+      margin-bottom: var(--space-section);
+      letter-spacing: -0.5px;
+    }
+    
+    .hero h1 .highlight {
+      color: var(--kimi-blue);
+    }
+    
+    .hero-desc {
+      font-size: 16px;
+      line-height: 28px;
+      color: var(--label-secondary);
+      max-width: 520px;
+      margin-bottom: var(--space-section);
+    }
+    
+    .hero-actions {
+      display: flex;
+      gap: var(--space-card);
+      align-items: center;
+      margin-bottom: calc(var(--space-page) * 2);
+    }
+    
+    .hero-actions a {
+      font-size: 14px;
+      text-decoration: none;
+      transition: opacity 150ms ease;
+    }
+    
+    .hero-actions a:hover { opacity: 0.8; }
+    
+    .hero-actions .primary-btn {
+      background: var(--label-primary);
+      color: var(--bg-primary);
+      padding: 10px 20px;
+      border-radius: var(--radius-sm);
+      font-weight: 500;
+    }
+    
+    .hero-actions .secondary-btn {
+      color: var(--label-secondary);
+    }
+    
+    /* ===== Metrics ===== */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-card);
+    }
+    
+    .metric-item {
+      padding: var(--space-inner);
+      background: var(--bg-ground);
+      border-radius: var(--radius-md);
+    }
+    
+    .metric-value {
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 32px;
+      margin-bottom: var(--space-micro);
+    }
+    
+    .metric-value.blue { color: var(--kimi-blue); }
+    .metric-value.green { color: var(--positive-green); }
+    .metric-value.orange { color: var(--orange); }
+    
+    .metric-label {
+      font-size: 12px;
+      line-height: 18px;
+      color: var(--label-tertiary);
+    }
+    
+    @media (max-width: 640px) {
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+    }
+    
+    /* ===== Section Header ===== */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-inner);
+      margin-bottom: var(--space-section);
+    }
+    
+    .section-header .line {
+      width: 24px;
+      height: 2px;
+      background: var(--kimi-blue);
+      border-radius: 1px;
+    }
+    
+    .section-header h2 {
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 28px;
+    }
+    
+    /* ===== About ===== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: calc(var(--space-page) * 2);
+    }
+    
+    .about-text p {
+      font-size: 15px;
+      line-height: 26px;
+      color: var(--label-secondary);
+      margin-bottom: var(--space-section);
+    }
+    
+    .about-text p strong {
+      color: var(--label-primary);
+      font-weight: 500;
+    }
+    
+    .edu-card {
+      background: var(--bg-secondary);
+      border-radius: var(--radius-lg);
+      padding: var(--space-section);
+    }
+    
+    .edu-card h3 {
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: var(--space-card);
+      color: var(--label-primary);
+    }
+    
+    .edu-item {
+      display: flex;
+      gap: var(--space-card);
+      padding: var(--space-inner) 0;
+      border-bottom: 0.5px solid var(--separator);
+    }
+    
+    .edu-item:last-child {
+      border-bottom: none;
+    }
+    
+    .edu-time {
+      font-size: 12px;
+      color: var(--label-quaternary);
+      white-space: nowrap;
+      width: 80px;
+      flex-shrink: 0;
+    }
+    
+    .edu-school {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--label-primary);
+    }
+    
+    .edu-detail {
+      font-size: 12px;
+      color: var(--label-tertiary);
+      margin-top: 2px;
+    }
+    
+    .skills {
+      margin-top: var(--space-section);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-control);
+    }
+    
+    .skill-tag {
+      font-size: 12px;
+      padding: 4px 10px;
+      background: var(--fill-f1);
+      border-radius: var(--radius-xs);
+      color: var(--label-secondary);
+    }
+    
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; gap: var(--space-page); }
+    }
+    
+    /* ===== Work ===== */
+    .work-section {
+      background: var(--bg-ground);
+      margin: 0 calc(var(--space-page) * -1);
+      padding: var(--space-page);
+    }
+    
+    .work-header {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-card);
+      margin-bottom: var(--space-section);
+    }
+    
+    .work-header h2 {
+      font-size: 20px;
+      font-weight: 600;
+    }
+    
+    .work-header .status {
+      font-size: 12px;
+      color: var(--positive-green);
+      background: rgba(22, 196, 86, 0.1);
+      padding: 2px 8px;
+      border-radius: var(--radius-xs);
+    }
+    
+    .work-header .time {
+      font-size: 12px;
+      color: var(--label-quaternary);
+    }
+    
+    .work-card {
+      background: var(--bg-primary);
+      border-radius: var(--radius-lg);
+      padding: var(--space-section);
+      margin-bottom: var(--space-card);
+    }
+    
+    .work-card-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-control);
+      margin-bottom: var(--space-inner);
+    }
+    
+    .work-card-header h3 {
+      font-size: 18px;
+      font-weight: 600;
+    }
+    
+    .work-card-header .tag {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: var(--radius-xs);
+      font-weight: 500;
+    }
+    
+    .tag-blue {
+      background: rgba(23, 131, 255, 0.08);
+      color: var(--kimi-blue);
+    }
+    
+    .tag-green {
+      background: rgba(22, 196, 86, 0.08);
+      color: var(--positive-green);
+    }
+    
+    .work-card p {
+      font-size: 14px;
+      line-height: 24px;
+      color: var(--label-secondary);
+      margin-bottom: var(--space-section);
+    }
+    
+    .work-card p strong {
+      color: var(--label-primary);
+      font-weight: 500;
+    }
+    
+    .work-details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-section);
+    }
+    
+    .work-details h4 {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--label-tertiary);
+      margin-bottom: var(--space-inner);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .work-details ul {
+      list-style: none;
+    }
+    
+    .work-details li {
+      font-size: 13px;
+      line-height: 22px;
+      color: var(--label-secondary);
+      padding: 4px 0;
+      padding-left: 14px;
+      position: relative;
+    }
+    
+    .work-details li::before {
+      content: "·";
+      position: absolute;
+      left: 0;
+      color: var(--kimi-blue);
+      font-weight: bold;
+    }
+    
+    .work-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-micro);
+      margin-top: var(--space-section);
+      padding-top: var(--space-section);
+      border-top: 0.5px solid var(--separator);
+    }
+    
+    .work-tags span {
+      font-size: 11px;
+      padding: 3px 8px;
+      background: var(--fill-f1);
+      border-radius: var(--radius-xs);
+      color: var(--label-tertiary);
+    }
+    
+    .work-quote {
+      margin-top: var(--space-section);
+      padding: var(--space-inner) var(--space-section);
+      background: var(--fill-f1);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      line-height: 22px;
+      color: var(--label-tertiary);
+      font-style: italic;
+    }
+    
+    @media (max-width: 640px) {
+      .work-details { grid-template-columns: 1fr; }
+    }
+    
+    /* ===== Projects ===== */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-section);
+    }
+    
+    .project-card {
+      background: var(--bg-secondary);
+      border-radius: var(--radius-lg);
+      padding: var(--space-section);
+      transition: background 200ms ease;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+    
+    .project-card:hover {
+      background: var(--fill-f2);
+    }
+    
+    .project-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: var(--space-inner);
+    }
+    
+    .project-card h3 {
+      font-size: 18px;
+      font-weight: 600;
+    }
+    
+    .project-card .project-tag {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: var(--radius-xs);
+      background: var(--fill-f1);
+      color: var(--label-tertiary);
+    }
+    
+    .project-card p {
+      font-size: 14px;
+      line-height: 24px;
+      color: var(--label-secondary);
+      margin-bottom: var(--space-card);
+    }
+    
+    .project-card .project-meta {
+      font-size: 12px;
+      color: var(--positive-green);
+      font-weight: 500;
+    }
+    
+    @media (max-width: 640px) {
+      .projects-grid { grid-template-columns: 1fr; }
+    }
+    
+    /* ===== Beyond Code ===== */
+    .beyond-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: calc(var(--space-page) * 2);
+    }
+    
+    .beyond-text p {
+      font-size: 15px;
+      line-height: 26px;
+      color: var(--label-secondary);
+      margin-bottom: var(--space-section);
+    }
+    
+    .beyond-text p strong {
+      color: var(--label-primary);
+      font-weight: 500;
+    }
+    
+    .quote-card {
+      background: var(--bg-secondary);
+      border-radius: var(--radius-lg);
+      padding: var(--space-section);
+      margin-bottom: var(--space-section);
+    }
+    
+    .quote-card .quote-mark {
+      font-size: 48px;
+      line-height: 1;
+      color: var(--kimi-blue);
+      opacity: 0.3;
+      font-family: Georgia, serif;
+    }
+    
+    .quote-card p {
+      font-size: 16px;
+      line-height: 28px;
+      font-weight: 500;
+      margin-top: -16px;
+      margin-bottom: var(--space-inner);
+    }
+    
+    .quote-card .quote-author {
+      font-size: 12px;
+      color: var(--label-tertiary);
+    }
+    
+    .impact-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: var(--space-card);
+    }
+    
+    .impact-card {
+      text-align: center;
+      padding: var(--space-section) var(--space-inner);
+      background: var(--bg-ground);
+      border-radius: var(--radius-md);
+    }
+    
+    .impact-card .icon {
+      width: 40px;
+      height: 40px;
+      margin: 0 auto var(--space-inner);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-sm);
+    }
+    
+    .impact-card.blue .icon { background: rgba(23, 131, 255, 0.08); }
+    .impact-card.green .icon { background: rgba(22, 196, 86, 0.08); }
+    .impact-card.orange .icon { background: rgba(255, 149, 0, 0.08); }
+    
+    .impact-card h4 {
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: var(--space-micro);
+    }
+    
+    .impact-card p {
+      font-size: 12px;
+      line-height: 18px;
+      color: var(--label-tertiary);
+    }
+    
+    @media (max-width: 768px) {
+      .beyond-grid { grid-template-columns: 1fr; gap: var(--space-page); }
+      .impact-cards { grid-template-columns: 1fr; }
+    }
+    
+    /* ===== Footer ===== */
+    footer {
+      border-top: 0.5px solid var(--separator);
+      padding: var(--space-page) 0;
+      text-align: center;
+    }
+    
+    footer h3 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: var(--space-inner);
+    }
+    
+    footer .footer-desc {
+      font-size: 14px;
+      color: var(--label-secondary);
+      margin-bottom: var(--space-section);
+    }
+    
+    footer .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-section);
+      margin-bottom: var(--space-page);
+    }
+    
+    footer .footer-links a {
+      font-size: 14px;
+      color: var(--label-secondary);
+      text-decoration: none;
+      transition: color 150ms ease;
+    }
+    
+    footer .footer-links a:hover {
+      color: var(--kimi-blue);
+    }
+    
+    footer .copyright {
+      font-size: 12px;
+      color: var(--label-quaternary);
+    }
+    
+    /* ===== Animations ===== */
+    @media (prefers-reduced-motion: no-preference) {
+      .work-card, .project-card, .impact-card, .metric-item, .edu-item {
+        opacity: 0;
+        transform: translateY(8px);
+        animation: fadeInUp 400ms ease-out forwards;
+      }
+      
+      .work-card:nth-child(1) { animation-delay: 0ms; }
+      .work-card:nth-child(2) { animation-delay: 50ms; }
+      .project-card:nth-child(1) { animation-delay: 0ms; }
+      .project-card:nth-child(2) { animation-delay: 50ms; }
+      .impact-card:nth-child(1) { animation-delay: 0ms; }
+      .impact-card:nth-child(2) { animation-delay: 50ms; }
+      .impact-card:nth-child(3) { animation-delay: 100ms; }
+      .metric-item:nth-child(1) { animation-delay: 0ms; }
+      .metric-item:nth-child(2) { animation-delay: 50ms; }
+      .metric-item:nth-child(3) { animation-delay: 100ms; }
+      .metric-item:nth-child(4) { animation-delay: 150ms; }
+    }
+    
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-inner">
+      <div class="logo">章栋</div>
+      <div class="nav-links">
+        <a href="#about">关于</a>
+        <a href="#work">工作</a>
+        <a href="#projects">作品</a>
+        <a href="#beyond">影响力</a>
+      </div>
+      <a href="mailto:dzhangbj@connect.ust.hk" class="nav-cta">联系我</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        北京 · 京户京房 · 开放 AI Infra 机会
+      </div>
+      
+      <h1>
+        用工程能力<br>
+        <span class="highlight">连接</span>人与问题
+      </h1>
+      
+      <p class="hero-desc">
+        我是章栋，中国移动 AI Infra 工程师，Ray 社区 Contributor。<br>
+        从 YAML 一键配置分布式训练，到 AI 驱动的购房决策助手——<br>
+        用工程能力解决真实问题，也用信任连接社区。
+      </p>
+      
+      <div class="hero-actions">
+        <a href="https://github.com/ChangTong" target="_blank" class="primary-btn">GitHub</a>
+        <a href="https://github.com/jiangxt2/Tributo" target="_blank" class="secondary-btn">Tributo 项目 →</a>
+      </div>
+      
+      <div class="metrics">
+        <div class="metric-item">
+          <div class="metric-value blue">15×</div>
+          <div class="metric-label">训练效率提升</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value green">80%</div>
+          <div class="metric-label">要客成员召回率</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value blue">10min+</div>
+          <div class="metric-label">单次训练编排时间</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value orange">1000+</div>
+          <div class="metric-label">购房者受益</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <div class="section-header">
+        <div class="line"></div>
+        <h2>关于我</h2>
+      </div>
+      
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            我是那种会在代码评审时多花十分钟解释<strong>"为什么这样做"</strong>的人，也是那种会在小区群里耐心听完全部意见再组织解决方案的人。
+          </p>
+          <p>
+            在中国移动做 AI Infra 工程师的这些年，我发现一个规律：技术难题往往不难解决，难的是让团队愿意用、让用户信任、让不同背景的人达成共识。
+          </p>
+          <p>
+            所以做 Tributo 的时候，我的第一目标不是炫技，而是让算法同学<strong>十几分钟内</strong>就能跑通一次分布式训练，把注意力放回业务逻辑上。做揽京数据的时候，我想的是怎么让那些看不懂专业数据的购房者，也能<strong>轻松做出理性决策</strong>。
+          </p>
+        </div>
+        
+        <div>
+          <div class="edu-card">
+            <h3>教育背景</h3>
+            <div class="edu-item">
+              <div class="edu-time">2020 — 2021</div>
+              <div>
+                <div class="edu-school">香港科技大学</div>
+                <div class="edu-detail">数据建模硕士 · GPA 3.7/4.3</div>
+              </div>
+            </div>
+            <div class="edu-item">
+              <div class="edu-time">2019 — 2021</div>
+              <div>
+                <div class="edu-school">北京大学</div>
+                <div class="edu-detail">经济学学士（双学位）· 国家发展研究院</div>
+              </div>
+            </div>
+            <div class="edu-item">
+              <div class="edu-time">2015 — 2019</div>
+              <div>
+                <div class="edu-school">北京物资学院</div>
+                <div class="edu-detail">财务管理学士 · 专业 TOP 3 · GPA 3.7/4.0</div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="skills">
+            <span class="skill-tag">Ray</span>
+            <span class="skill-tag">PyTorch</span>
+            <span class="skill-tag">ClickHouse</span>
+            <span class="skill-tag">Spark</span>
+            <span class="skill-tag">ONNX</span>
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">YARN</span>
+            <span class="skill-tag">Kubernetes</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Work -->
+  <section id="work">
+    <div class="container">
+      <div class="section-header">
+        <div class="line"></div>
+        <h2>工作经历</h2>
+      </div>
+      
+      <div class="work-header">
+        <h2>中国移动</h2>
+        <span class="status">当前在职</span>
+        <span class="time">2021.12 — 至今 · 北京</span>
+      </div>
+      <p class="b2 text-secondary" style="margin-bottom: 24px;">AI Infra 工程师</p>
+      
+      <div class="work-card">
+        <div class="work-card-header">
+          <h3>Tributo</h3>
+          <span class="tag tag-blue">核心架构师</span>
+          <span class="tag tag-green">Ray Contributor</span>
+        </div>
+        
+        <p>
+          一个开源的电信原生分布式 ML 平台。做它的初衷很简单：算法工程师应该把精力放在业务逻辑上，而不是陷入分布式部署的泥潭。我们做到了——<strong>YAML 一键配置</strong>，十几分钟跑通一次训练，兼容 S3、ClickHouse、Hive 等多种数据源。
+        </p>
+        
+        <div class="work-details">
+          <div>
+            <h4>技术亮点</h4>
+            <ul>
+              <li>基于 Ray 全栈构建端到端链路</li>
+              <li>多数据源统一接入</li>
+              <li>XGBoost / PU Learning / ONNX 推理</li>
+              <li>20+ A100 集群规模</li>
+            </ul>
+          </div>
+          <div>
+            <h4>业务成果</h4>
+            <ul>
+              <li>单次编排从数小时缩短至十几分钟</li>
+              <li>千万级数据 30min → 2min（15× 加速）</li>
+              <li>某企业要客成员召回率提升至 80%</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="work-tags">
+          <span>Ray Train</span>
+          <span>Ray Dataset</span>
+          <span>Ray Serve</span>
+          <span>ONNX</span>
+          <span>XGBoost</span>
+          <span>PU Learning</span>
+        </div>
+        
+        <div class="work-quote">
+          "最难的不是技术实现，而是让算法同学愿意用、觉得好用。这需要我们真正站在他们的角度思考。"
+        </div>
+      </div>
+      
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+        <div class="work-card">
+          <h3 class="b1-em" style="margin-bottom: 8px;">ClickHouse 查询优化</h3>
+          <p class="b2 text-secondary" style="margin-bottom: 16px;">
+            高频 Join 查询一度是团队痛点。设计 Bitmap 索引优化方案，把查询从分钟级降到 10 秒以内——不是因为我想炫技，而是因为业务等不起。
+          </p>
+          <div style="display: flex; gap: 16px; align-items: center;">
+            <span class="t2-em text-green">90%+</span>
+            <span class="c1 text-tertiary">查询性能提升</span>
+          </div>
+        </div>
+        
+        <div class="work-card">
+          <h3 class="b1-em" style="margin-bottom: 8px;">离线推理服务</h3>
+          <p class="b2 text-secondary" style="margin-bottom: 16px;">
+            主导离线小模型在多模态大表场景的部署。基于 Ray Serve 搭建 ONNX 推理服务，保障高吞吐和稳定性。
+          </p>
+          <div class="work-tags" style="margin-top: 0; padding-top: 0; border-top: none;">
+            <span>ONNX</span>
+            <span>Ray Serve</span>
+            <span>多模态</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-header">
+        <div class="line"></div>
+        <h2>个人作品</h2>
+      </div>
+      
+      <div class="projects-grid">
+        <a href="https://github.com/jiangxt2/Tributo" target="_blank" class="project-card">
+          <div class="project-card-header">
+            <h3>Tributo</h3>
+            <span class="project-tag">开源项目</span>
+          </div>
+          <p>
+            电信原生端到端分布式 ML 平台。基于 Ray 全栈构建，算法同学通过 YAML 一键配置分布式训练，兼容多数据源，覆盖训练到推理全链路。
+          </p>
+          <div class="project-meta">15× 加速 · 80% 召回率</div>
+        </a>
+        
+        <div class="project-card">
+          <div class="project-card-header">
+            <h3>揽京数据</h3>
+            <span class="project-tag">微信小程序</span>
+          </div>
+          <p>
+            独立用 AI 开发的北京购房决策助手。手动爬取政府公开的网签价格和土拍信息，通过多级缓存优化爬虫负载；融合交通、规划、二手房数据，AI 自动生成板块购买建议。
+          </p>
+          <div class="project-meta">累计帮助 1000+ 购房者</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Beyond Code -->
+  <section id="beyond">
+    <div class="container">
+      <div class="section-header">
+        <div class="line"></div>
+        <h2>不止于代码</h2>
+      </div>
+      
+      <div class="beyond-grid">
+        <div class="beyond-text">
+          <p>
+            我组织过四个小区的公共事务解决。听起来和代码无关，但这个过程教会我的东西，比任何技术架构都深刻。
+          </p>
+          <p>
+            政府担心居民不配合，居民担心政府走过场。两边都憋着气，话到嘴边就变成了对抗。我花了很长时间，让自己成为<strong>两方都愿意说话的那个人</strong>。
+          </p>
+          <p>
+            不是因为我有多会说话，而是因为我真的在听。听居民抱怨时的委屈，听政府执行时的难处，然后把两边的真实诉求翻译给对方听。
+          </p>
+          <p>
+            这让我在做 Tributo 的时候也在想：算法同学真正需要什么？不是最全的功能，而是<strong>最快能跑通、最不容易出错</strong>的体验。信任一旦建立，团队就愿意一起往前走了。
+          </p>
+        </div>
+        
+        <div>
+          <div class="quote-card">
+            <div class="quote-mark">"</div>
+            <p class="text-primary">技术解决代码问题，<br>信任解决人的问题——<br>这两者我都相信。</p>
+            <div class="quote-author">— 章栋</div>
+          </div>
+          
+          <div class="impact-cards">
+            <div class="impact-card blue">
+              <div class="icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1783ff" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              </div>
+              <h4>Ray Contributor</h4>
+              <p>参与开源项目贡献，推动分布式 AI 基础设施发展</p>
+            </div>
+            <div class="impact-card green">
+              <div class="icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16c456" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <h4>社区组织者</h4>
+              <p>组织四个小区公共事务，成为信任桥梁</p>
+            </div>
+            <div class="impact-card orange">
+              <div class="icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff9500" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+              </div>
+              <h4>AI 应用开发者</h4>
+              <p>独立开发揽京数据，验证产品化能力</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <h3>期待与你交流</h3>
+      <p class="footer-desc">无论是技术问题、项目合作，还是聊聊买房和社区治理，都欢迎找我</p>
+      <div class="footer-links">
+        <a href="mailto:dzhangbj@connect.ust.hk">Email</a>
+        <a href="https://github.com/ChangTong" target="_blank">GitHub</a>
+        <a href="https://github.com/jiangxt2/Tributo" target="_blank">Tributo</a>
+        <span class="c1 text-quaternary">13716916956</span>
+      </div>
+      <p class="copyright">© 章栋 · 用工程连接人与问题</p>
+    </div>
+  </footer>
+
+</body>
+</html>
